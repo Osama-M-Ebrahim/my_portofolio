@@ -1302,3 +1302,17 @@ section:nth-child(odd) .animate.scroll,
   border: 0.2rem solid var(--main-bg-color);
   border-radius: 0.8rem;
 }
+
+/* Education/Experience: stack as one tidy timeline instead of uneven 1-vs-5 columns */
+.education .education-row {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.education-row .education-column {
+  flex: 0 0 auto;
+  width: 100%;
+}
