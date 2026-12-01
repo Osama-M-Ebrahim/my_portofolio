@@ -1303,16 +1303,59 @@ section:nth-child(odd) .animate.scroll,
   border-radius: 0.8rem;
 }
 
-/* Education/Experience: stack as one tidy timeline instead of uneven 1-vs-5 columns */
+/* Education/Experience: two balanced columns on laptop, one column on mobile */
 .education .education-row {
-  flex-direction: column;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 4rem;
   width: 100%;
-  max-width: 80rem;
+  max-width: 120rem;
   margin: 0 auto;
 }
 
 .education-row .education-column {
-  flex: 0 0 auto;
-  width: 100%;
+  min-width: 0;
+}
+
+.education-row .education-column {
+  grid-column: 1 / -1;
+}
+
+.education-row .education-column:last-child .education-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem;
+  border-left: 0;
+}
+
+.education-row .education-column:last-child .education-content {
+  padding-left: 0;
+}
+
+.education-row .education-column:last-child .education-content::before {
+  display: none;
+}
+
+.education-row .education-column:last-child .education-content .content {
+  height: calc(100% - 2rem);
+}
+
+.education-row .education-column:last-child .education-box > .animate {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .education .education-row,
+  .education-row .education-column:last-child .education-box {
+    grid-template-columns: 1fr;
+  }
+  .education-row .education-column:last-child .education-box {
+    border-left: 0.2rem solid var(--main-bg-color);
+  }
+  .education-row .education-column:last-child .education-content {
+    padding-left: 2rem;
+  }
+  .education-row .education-column:last-child .education-content::before {
+    display: block;
+  }
 }
